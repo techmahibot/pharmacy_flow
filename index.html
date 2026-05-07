@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaFlow - Pharmacy Management System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo-bar" id="promoBar">
+  <i class="fa-solid fa-tag promo-icon"></i>
+  Get 20% OFF on Your First Order!
+  <button class="claim-btn">Claim Offer</button>
+  <span class="close-promo"><i class="fa-solid fa-xmark"></i></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="logo" href="index.html">pharmaflow<span class="dot">.</span></a>
+  <div class="topbar-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search medicines, e.g. Paracetamol
+  </div>
+  <div class="topbar-actions">
+    <div class="notif-btn">
+      <i class="fa-solid fa-bell"></i>
+      <span class="notif-badge">3</span>
+    </div>
+    <div class="user-btn">
+      <div class="user-avatar">PO</div>
+      Pharmacy Owner
+      <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--text-muted)"></i>
+    </div>
+  </div>
+</div>
+
+<div class="app-body">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <nav class="sidebar-nav">
+      <a class="nav-item active" href="index.html">
+        <i class="fa-solid fa-grip"></i> Dashboard
+      </a>
+      <a class="nav-item" href="add-edit-product/index.html">
+        <i class="fa-solid fa-circle-plus"></i> Add / Edit Product
+      </a>
+      <a class="nav-item" href="inventory/index.html">
+        <i class="fa-solid fa-list-check"></i> Inventory List
+      </a>
+      <a class="nav-item" href="expiry/index.html">
+        <i class="fa-solid fa-bell"></i> Expiry Alerts
+      </a>
+      <a class="nav-item" href="suppliers/index.html">
+        <i class="fa-solid fa-cart-shopping"></i> Suppliers & Purchases
+      </a>
+    </nav>
+    <div class="sidebar-card">
+      <div class="sc-icon">💊🛡️</div>
+      <p>Manage your stock efficiently and get alerts for low stock and expiring medicines.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Pharmacy Dashboard</div>
+        <div class="page-subtitle">Welcome back! Here's what's happening with your pharmacy today.</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div class="date-badge"><i class="fa-regular fa-calendar"></i> 7 May 2025, Wednesday</div>
+        <a class="btn btn-primary" href="add-edit-product/index.html"><i class="fa-solid fa-plus"></i> Add New Product</a>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stat-grid" style="grid-template-columns:repeat(6,1fr)">
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-green"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value">128</div>
+        <div class="stat-sub">All medicines</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-label">Low Stock</div>
+        <div class="stat-value">12</div>
+        <div class="stat-sub">Need restocking</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-red"><i class="fa-regular fa-clock"></i></div>
+        <div class="stat-label">Expiring Soon</div>
+        <div class="stat-value">8</div>
+        <div class="stat-sub">Within 30 days</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-red"><i class="fa-solid fa-capsules"></i></div>
+        <div class="stat-label">Expired Items</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub">Already expired</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-green"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div class="stat-label">Monthly Revenue</div>
+        <div class="stat-value" style="font-size:20px">₹48,250</div>
+        <div class="stat-sub up"><i class="fa-solid fa-arrow-up" style="font-size:10px"></i> +0.5% from last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-blue"><i class="fa-solid fa-clipboard-list"></i></div>
+        <div class="stat-label">Pending Orders</div>
+        <div class="stat-value">6</div>
+        <div class="stat-sub">Awaiting delivery</div>
+      </div>
+    </div>
+
+    <!-- Row: Inventory Overview + Quick Alerts -->
+    <div class="dash-grid-2">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Inventory Overview</span><a class="view-link">View report</a></div>
+        <div class="card-body">
+          <div class="donut-wrap">
+            <svg width="110" height="110" viewBox="0 0 110 110" class="donut-svg">
+              <circle cx="55" cy="55" r="40" stroke="#e5e7eb" stroke-width="18"/>
+              <circle cx="55" cy="55" r="40" stroke="#00b96b" stroke-width="18" stroke-dasharray="211 251" stroke-dashoffset="0"/>
+              <circle cx="55" cy="55" r="40" stroke="#f97316" stroke-width="18" stroke-dasharray="24 251" stroke-dashoffset="-211"/>
+              <circle cx="55" cy="55" r="40" stroke="#3b82f6" stroke-width="18" stroke-dasharray="16 251" stroke-dashoffset="-235"/>
+              <circle cx="55" cy="55" r="40" stroke="#ef4444" stroke-width="18" stroke-dasharray="5 251" stroke-dashoffset="-251"/>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#00b96b"></div><span class="legend-label">In Stock</span><span class="legend-val">106 (82.8%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div><span class="legend-label">Low Stock</span><span class="legend-val">12 (9.4%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div><span class="legend-label">Expiring Soon</span><span class="legend-val">8 (6.3%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div><span class="legend-label">Expired</span><span class="legend-val">2 (1.5%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Quick Alerts</span><a class="view-link" href="expiry/index.html">View all</a></div>
+        <div class="card-body" style="padding-top:8px">
+          <div class="quick-alerts">
+            <div class="alert-item"><div class="alert-dot dot-red"></div><span style="color:var(--accent-red)">Paracetamol 500mg will expire in 5 days (12 May 2025)</span></div>
+            <div class="alert-item"><div class="alert-dot dot-orange"></div><span>Amoxicillin 250mg is low in stock (2 left)</span></div>
+            <div class="alert-item"><div class="alert-dot dot-orange"></div><span style="color:var(--accent-orange)">Cetirizine 10mg will expire in 7 days (14 May 2025)</span></div>
+            <div class="alert-item"><div class="alert-dot dot-orange"></div><span>Ibuprofen 400mg is low in stock (3 left)</span></div>
+            <div class="alert-item"><div class="alert-dot dot-red"></div><span style="color:var(--accent-red)">Dolo 650mg is out of stock</span></div>
+            <div class="alert-item"><div class="alert-dot" style="background:#f59e0b"></div><span style="color:#d97706">Azithromycin 500mg will expire in 10 days (17 May 2025)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row: Inventory Trend + Stock Distribution -->
+    <div class="dash-grid-2" style="margin-top:0">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Inventory Trend (Units)</span>
+          <select class="filter-select" style="font-size:12px;padding:5px 28px 5px 10px"><option>Last 6 Months</option></select>
+        </div>
+        <div class="card-body" style="padding-bottom:8px">
+          <div style="display:flex;align-items:flex-end;gap:4px;height:130px;padding-top:8px">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;color:var(--text-muted);font-size:10px;text-align:right;padding-right:8px">
+              <span>400</span><span>300</span><span>200</span><span>100</span><span>0</span>
+            </div>
+            <div style="flex:1;height:100%;display:flex;align-items:flex-end;gap:6px">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:42%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">Nov</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:50%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">Dec</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:58%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">Jan</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:65%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">Feb</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:73%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">Mar</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:80%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">Apr</span>
+              </div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                <div class="chart-bar bar-green" style="height:90%;width:100%"></div><span style="font-size:10px;color:var(--text-muted)">May</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Stock Distribution by Category</span><a class="view-link">View report</a></div>
+        <div class="card-body">
+          <div class="donut-wrap">
+            <svg width="100" height="100" viewBox="0 0 110 110" class="donut-svg">
+              <circle cx="55" cy="55" r="40" stroke="#e5e7eb" stroke-width="18"/>
+              <circle cx="55" cy="55" r="40" stroke="#00b96b" stroke-width="18" stroke-dasharray="69 251" stroke-dashoffset="0"/>
+              <circle cx="55" cy="55" r="40" stroke="#3b82f6" stroke-width="18" stroke-dasharray="59 251" stroke-dashoffset="-69"/>
+              <circle cx="55" cy="55" r="40" stroke="#f97316" stroke-width="18" stroke-dasharray="39 251" stroke-dashoffset="-128"/>
+              <circle cx="55" cy="55" r="40" stroke="#8b5cf6" stroke-width="18" stroke-dasharray="35 251" stroke-dashoffset="-167"/>
+              <circle cx="55" cy="55" r="40" stroke="#ef4444" stroke-width="18" stroke-dasharray="29 251" stroke-dashoffset="-202"/>
+            </svg>
+            <div class="donut-legend">
+              <div class="legend-item"><div class="legend-dot" style="background:#00b96b"></div><span class="legend-label">Pain Relief</span><span class="legend-val">35 (27.3%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div><span class="legend-label">Antibiotics</span><span class="legend-val">30 (23.4%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#f97316"></div><span class="legend-label">Vitamins</span><span class="legend-val">20 (15.6%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div><span class="legend-label">Antihistamines</span><span class="legend-val">18 (14.1%)</span></div>
+              <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div><span class="legend-label">Acid Reducer</span><span class="legend-val">15 (11.7%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inventory Added + Top Selling -->
+    <div class="dash-grid-2" style="margin-top:0">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Inventory Added Medicines</span><a class="view-link" href="inventory/index.html">View all</a></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Medicine Name</th><th>Category</th><th>Batch No.</th><th>Expiry Date</th><th>Stock</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Paracetamol 500mg</div><div class="med-sku">PARA500-10</div></div></div></td><td>Pain Relief</td><td>BATCH2505A</td><td>25 Jun 2025</td><td>128 Units</td><td><span class="badge badge-green">In Stock</span></td></tr>
+              <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Amoxicillin 250mg</div><div class="med-sku">AMOX250-10</div></div></div></td><td>Antibiotics</td><td>BATCH2504B</td><td>15 May 2025</td><td>2 Units</td><td><span class="badge badge-orange">Low Stock</span></td></tr>
+              <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Cetirizine 10mg</div><div class="med-sku">CET10-10</div></div></div></td><td>Antihistamine</td><td>BATCH2504C</td><td>14 May 2025</td><td>6 Units</td><td><span class="badge badge-orange">Low Stock</span></td></tr>
+              <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Ibuprofen 400mg</div><div class="med-sku">IBU400-10</div></div></div></td><td>Pain Relief</td><td>BATCH2505D</td><td>03 Jun 2025</td><td>3 Units</td><td><span class="badge badge-orange">Low Stock</span></td></tr>
+              <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Vitamin C 500mg</div><div class="med-sku">VITC500-10</div></div></div></td><td>Vitamins</td><td>BATCH2505E</td><td>10 Jul 2025</td><td>5 Units</td><td><span class="badge badge-orange">Low Stock</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Top Selling Medicines</span><a class="view-link">View all</a></div>
+        <div class="card-body">
+          <div class="top-selling-row"><span class="ts-name">Paracetamol 500mg</span><div class="ts-bar-wrap"><div class="ts-bar" style="width:100%;background:var(--primary)"></div></div><span class="ts-units">520</span><span class="ts-rev">₹5,200</span></div>
+          <div class="top-selling-row"><span class="ts-name">Amoxicillin 250mg</span><div class="ts-bar-wrap"><div class="ts-bar" style="width:79%;background:#3b82f6"></div></div><span class="ts-units">410</span><span class="ts-rev">₹4,100</span></div>
+          <div class="top-selling-row"><span class="ts-name">Azithromycin 500mg</span><div class="ts-bar-wrap"><div class="ts-bar" style="width:67%;background:#8b5cf6"></div></div><span class="ts-units">350</span><span class="ts-rev">₹3,500</span></div>
+          <div class="top-selling-row"><span class="ts-name">Vitamin C 500mg</span><div class="ts-bar-wrap"><div class="ts-bar" style="width:58%;background:#f97316"></div></div><span class="ts-units">300</span><span class="ts-rev">₹3,000</span></div>
+          <div class="top-selling-row"><span class="ts-name">Ibuprofen 400mg</span><div class="ts-bar-wrap"><div class="ts-bar" style="width:54%;background:#ef4444"></div></div><span class="ts-units">280</span><span class="ts-rev">₹2,800</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supplier Overview + Purchase Orders -->
+    <div class="dash-grid-2" style="margin-top:0">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Supplier Overview</span><a class="view-link" href="suppliers/index.html">View all</a></div>
+        <div class="card-body" style="padding-top:8px">
+          <div class="supplier-mini-row"><span class="sm-name">Acme Pharma Ltd.</span><span class="sm-del">Pending: 2</span><span class="sm-del">03 May 2025</span><span class="badge badge-green">Paid</span></div>
+          <div class="supplier-mini-row"><span class="sm-name">MediLife Distributors</span><span class="sm-del">Pending: 1</span><span class="sm-del">01 May 2025</span><span class="badge badge-orange">Pending</span></div>
+          <div class="supplier-mini-row"><span class="sm-name">HealthCare Remedies</span><span class="sm-del">Pending: 0</span><span class="sm-del">28 Apr 2025</span><span class="badge badge-green">Paid</span></div>
+          <div class="supplier-mini-row"><span class="sm-name">Wellness Pharma</span><span class="sm-del">Pending: 3</span><span class="sm-del">02 May 2025</span><span class="badge badge-orange">Pending</span></div>
+          <div class="supplier-mini-row"><span class="sm-name">Global Meds Supply</span><span class="sm-del">Pending: 1</span><span class="sm-del">29 Apr 2025</span><span class="badge badge-green">Paid</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Purchase Orders</span></div>
+        <div class="card-body">
+          <div class="po-grid">
+            <div class="po-stat">
+              <div class="po-stat-icon" style="color:var(--accent-orange)"><i class="fa-solid fa-cart-shopping"></i></div>
+              <div class="po-stat-val" style="color:var(--accent-orange)">6</div>
+              <div class="po-stat-label">Pending Orders</div>
+            </div>
+            <div class="po-stat">
+              <div class="po-stat-icon" style="color:var(--primary)"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="po-stat-val" style="color:var(--primary)">8</div>
+              <div class="po-stat-label">Approved</div>
+            </div>
+            <div class="po-stat">
+              <div class="po-stat-icon" style="color:var(--accent-blue)"><i class="fa-solid fa-truck"></i></div>
+              <div class="po-stat-val" style="color:var(--accent-blue)">24</div>
+              <div class="po-stat-label">Delivered</div>
+            </div>
+            <div class="po-stat">
+              <div class="po-stat-icon" style="color:var(--accent-red)"><i class="fa-solid fa-circle-xmark"></i></div>
+              <div class="po-stat-val" style="color:var(--accent-red)">2</div>
+              <div class="po-stat-label">Cancelled</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expiry Timeline + Revenue -->
+    <div class="dash-grid-2" style="margin-top:0">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Upcoming Expiry Timeline</span><a class="view-link" href="expiry/index.html">View all</a></div>
+        <div class="card-body">
+          <div style="display:flex;gap:0;margin-bottom:12px">
+            <div style="flex:2;height:6px;background:#ef4444;border-radius:3px 0 0 3px"></div>
+            <div style="flex:3;height:6px;background:#f97316"></div>
+            <div style="flex:4;height:6px;background:#f59e0b"></div>
+            <div style="flex:6;height:6px;background:#00b96b;border-radius:0 3px 3px 0"></div>
+          </div>
+          <div class="expiry-timeline">
+            <div class="et-col"><div class="et-label red">Within 7 Days</div><div class="et-count">4</div><div class="et-meds">Paracetamol 500mg<br>Cetirizine 10mg<br>+2 more</div></div>
+            <div class="et-col"><div class="et-label orange">Within 15 Days</div><div class="et-count">6</div><div class="et-meds">Amoxicillin 250mg<br>Vitamin C 500mg<br>+4 more</div></div>
+            <div class="et-col"><div class="et-label yellow">Within 30 Days</div><div class="et-count">8</div><div class="et-meds">Ibuprofen 400mg<br>Dolo 650mg<br>+6 more</div></div>
+            <div class="et-col"><div class="et-label green">After 30 Days</div><div class="et-count">12</div><div class="et-meds">Pantoprazole 40mg<br>+10 more</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Revenue Overview</span>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="legend-item" style="margin:0"><div class="legend-dot" style="background:var(--primary);width:8px;height:8px"></div><span style="font-size:11.5px;color:var(--text-sub)">Revenue (₹)</span></div>
+            <div class="legend-item" style="margin:0"><div class="legend-dot" style="background:var(--accent-blue);width:8px;height:8px"></div><span style="font-size:11.5px;color:var(--text-sub)">Orders</span></div>
+            <select class="filter-select" style="font-size:12px;padding:5px 28px 5px 10px"><option>Last 6 Months</option></select>
+          </div>
+        </div>
+        <div class="card-body" style="padding-bottom:8px">
+          <div class="rev-chart">
+            <div style="display:flex;flex-direction:column;justify-content:space-between;height:110px;color:var(--text-muted);font-size:10px;text-align:right;padding-right:8px">
+              <span>80k</span><span>60k</span><span>40k</span><span>20k</span><span>0</span>
+            </div>
+            <div style="flex:1;display:flex;gap:10px;align-items:flex-end;height:110px">
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:3px;align-items:flex-end"><div class="rev-bar" style="height:45px;background:var(--primary)"></div><div class="rev-bar" style="height:30px;background:var(--accent-blue)"></div></div><span class="rev-label">Nov</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:3px;align-items:flex-end"><div class="rev-bar" style="height:55px;background:var(--primary)"></div><div class="rev-bar" style="height:38px;background:var(--accent-blue)"></div></div><span class="rev-label">Dec</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:3px;align-items:flex-end"><div class="rev-bar" style="height:62px;background:var(--primary)"></div><div class="rev-bar" style="height:44px;background:var(--accent-blue)"></div></div><span class="rev-label">Jan</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:3px;align-items:flex-end"><div class="rev-bar" style="height:72px;background:var(--primary)"></div><div class="rev-bar" style="height:55px;background:var(--accent-blue)"></div></div><span class="rev-label">Feb</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:3px;align-items:flex-end"><div class="rev-bar" style="height:80px;background:var(--primary)"></div><div class="rev-bar" style="height:60px;background:var(--accent-blue)"></div></div><span class="rev-label">Mar</span></div>
+              <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px"><div style="display:flex;gap:3px;align-items:flex-end"><div class="rev-bar" style="height:100px;background:var(--primary)"></div><div class="rev-bar" style="height:75px;background:var(--accent-blue)"></div></div><span class="rev-label">Apr</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Activity + Staff Performance -->
+    <div class="dash-grid-2" style="margin-top:0">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Recent Activity</span><a class="view-link">View all</a></div>
+        <div class="card-body" style="padding-top:8px">
+          <div class="activity-row"><div class="activity-icon" style="background:var(--primary-light);color:var(--primary)"><i class="fa-solid fa-boxes-stacked"></i></div><div class="activity-text">Paracetamol 500mg stock updated</div><span class="activity-time">2 mins ago</span></div>
+          <div class="activity-row"><div class="activity-icon" style="background:#eff6ff;color:var(--accent-blue)"><i class="fa-solid fa-cart-plus"></i></div><div class="activity-text">New purchase order #PO-1256 created</div><span class="activity-time">15 mins ago</span></div>
+          <div class="activity-row"><div class="activity-icon" style="background:#fff7ed;color:var(--accent-orange)"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="activity-text">Amoxicillin 250mg is low in stock</div><span class="activity-time">30 mins ago</span></div>
+          <div class="activity-row"><div class="activity-icon" style="background:#f5f3ff;color:var(--accent-purple)"><i class="fa-solid fa-file-invoice"></i></div><div class="activity-text">Invoice #INV-4587 generated</div><span class="activity-time">1 hour ago</span></div>
+          <div class="activity-row"><div class="activity-icon" style="background:var(--primary-light);color:var(--primary)"><i class="fa-solid fa-user-plus"></i></div><div class="activity-text">New supplier added: Wellness Pharma</div><span class="activity-time">2 hours ago</span></div>
+          <div class="activity-row"><div class="activity-icon" style="background:var(--bg);color:var(--text-sub)"><i class="fa-solid fa-file-export"></i></div><div class="activity-text">Inventory report exported</div><span class="activity-time">3 hours ago</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Staff Performance</span><a class="view-link">View all</a></div>
+        <div class="card-body" style="padding-top:8px">
+          <div style="display:grid;grid-template-columns:1fr auto auto auto;font-size:11.5px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:0 0 8px;border-bottom:1px solid var(--border-light)">
+            <span>Staff Member</span><span style="padding:0 16px">Orders</span><span style="padding:0 16px">Updates</span><span>Accuracy</span>
+          </div>
+          <div class="staff-row"><div class="staff-avatar">RS</div><span class="staff-name">Rahul Sharma</span><span class="staff-stat">48</span><span class="staff-stat">32</span><span class="badge badge-green">96%</span></div>
+          <div class="staff-row"><div class="staff-avatar" style="background:linear-gradient(135deg,#f97316,#8b5cf6)">NV</div><span class="staff-name">Neha Verma</span><span class="staff-stat">36</span><span class="staff-stat">28</span><span class="badge badge-green">96%</span></div>
+          <div class="staff-row"><div class="staff-avatar" style="background:linear-gradient(135deg,#3b82f6,#00b96b)">AP</div><span class="staff-name">Anit Patel</span><span class="staff-stat">30</span><span class="staff-stat">22</span><span class="badge badge-green">94%</span></div>
+          <div class="staff-row"><div class="staff-avatar" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">KS</div><span class="staff-name">Kaya Singh</span><span class="staff-stat">24</span><span class="staff-stat">18</span><span class="badge badge-green">95%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Health -->
+    <div class="card" style="margin-top:0">
+      <div class="card-body">
+        <div class="sys-grid">
+          <div class="sys-item"><span class="sys-icon" style="color:var(--primary)"><i class="fa-solid fa-gear"></i></span><div><div class="sys-label">System Health</div><div class="sys-val">All Systems Operational</div></div></div>
+          <div class="sys-item"><span class="sys-icon" style="color:var(--accent-blue)"><i class="fa-solid fa-clock-rotate-left"></i></span><div><div class="sys-label">Last Backup</div><div class="sys-val">06 May 2025, 11.30 PM</div></div></div>
+          <div class="sys-item"><span class="sys-icon" style="color:var(--accent-orange)"><i class="fa-solid fa-rotate"></i></span><div><div class="sys-label">Database Sync</div><div class="sys-val">Synced 5 mins ago</div></div></div>
+          <div class="sys-item"><span class="sys-icon" style="color:var(--accent-purple)"><i class="fa-solid fa-shield-halved"></i></span><div><div class="sys-label">License Validity</div><div class="sys-val">Valid till 31 Dec 2025</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end main-content -->
+</div><!-- end app-body -->
+
+<!-- MEDICINE TICKER -->
+<div class="med-ticker">
+  <div class="ticker-label"><i class="fa-solid fa-pills"></i> Medicines</div>
+  <div class="ticker-scroll">
+    <div class="ticker-inner">
+      <div class="ticker-item">Paracetamol 500mg</div>
+      <div class="ticker-item">Amoxicillin 250mg</div>
+      <div class="ticker-item">Cetirizine 10mg</div>
+      <div class="ticker-item">Ibuprofen 400mg</div>
+      <div class="ticker-item">Dolo 650mg</div>
+      <div class="ticker-item">Azithromycin 500mg</div>
+      <div class="ticker-item">Vitamin C 500mg</div>
+      <div class="ticker-item">Paracetamol 500mg</div>
+      <div class="ticker-item">Amoxicillin 250mg</div>
+      <div class="ticker-item">Cetirizine 10mg</div>
+      <div class="ticker-item">Ibuprofen 400mg</div>
+      <div class="ticker-item">Dolo 650mg</div>
+      <div class="ticker-item">Azithromycin 500mg</div>
+      <div class="ticker-item">Vitamin C 500mg</div>
+    </div>
+  </div>
+  <div class="ticker-pause"><i class="fa-solid fa-pause" style="font-size:10px"></i></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">© 2025 PharmaFlow Pharmacy Management System. All rights reserved.</div>
+
+<script src="script.js"></script>
+</body>
+</html>

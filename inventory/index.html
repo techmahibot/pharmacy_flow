@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventory List - PharmaFlow</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo-bar" id="promoBar">
+  <i class="fa-solid fa-tag promo-icon"></i>
+  Get 20% OFF on Your First Order!
+  <button class="claim-btn">Claim Offer</button>
+  <span class="close-promo"><i class="fa-solid fa-xmark"></i></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="logo" href="../index.html">pharmaflow<span class="dot">.</span></a>
+  <div class="topbar-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search medicines, e.g. Paracetamol
+  </div>
+  <div class="topbar-actions">
+    <div class="notif-btn">
+      <i class="fa-solid fa-bell"></i>
+      <span class="notif-badge">3</span>
+    </div>
+    <div class="user-btn">
+      <div class="user-avatar">PO</div>
+      Pharmacy Owner
+      <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--text-muted)"></i>
+    </div>
+  </div>
+</div>
+
+<div class="app-body">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <nav class="sidebar-nav">
+      <a class="nav-item" href="../index.html">
+        <i class="fa-solid fa-grip"></i> Dashboard
+      </a>
+      <a class="nav-item" href="../add-edit-product/index.html">
+        <i class="fa-solid fa-circle-plus"></i> Add / Edit Product
+      </a>
+      <a class="nav-item active" href="index.html">
+        <i class="fa-solid fa-list-check"></i> Inventory List
+      </a>
+      <a class="nav-item" href="../expiry/index.html">
+        <i class="fa-solid fa-bell"></i> Expiry Alerts
+      </a>
+      <a class="nav-item" href="../suppliers/index.html">
+        <i class="fa-solid fa-cart-shopping"></i> Suppliers & Purchases
+      </a>
+    </nav>
+    <div class="sidebar-card">
+      <div class="sc-icon">💊🛡️</div>
+      <p>Manage your stock efficiently and get alerts for low stock and expiring medicines.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="breadcrumb"><span><a href="../index.html" style="color:inherit;text-decoration:none">Dashboard</a></span> / <span>Inventory List</span></div>
+        <div class="page-title">Inventory List</div>
+        <div class="page-subtitle">View, search and manage all medicines in your inventory.</div>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-outline"><i class="fa-solid fa-file-import"></i> Import / Export</button>
+        <a class="btn btn-primary" href="../add-edit-product/index.html"><i class="fa-solid fa-plus"></i> Add New Product</a>
+      </div>
+    </div>
+
+    <div class="inv-stat-grid">
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-green"><i class="fa-solid fa-boxes-stacked"></i></div>
+        <div class="stat-label">Total Products</div>
+        <div class="stat-value">128</div>
+        <div class="stat-sub">All medicines</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-blue"><i class="fa-solid fa-cart-shopping"></i></div>
+        <div class="stat-label">In Stock</div>
+        <div class="stat-value">106</div>
+        <div class="stat-sub">82.8%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="stat-label">Low Stock</div>
+        <div class="stat-value">12</div>
+        <div class="stat-sub">9.4%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-red"><i class="fa-regular fa-clock"></i></div>
+        <div class="stat-label">Expiring Soon</div>
+        <div class="stat-value">8</div>
+        <div class="stat-sub">6.3%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap stat-icon-red"><i class="fa-solid fa-ban"></i></div>
+        <div class="stat-label">Expired</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub">1.5%</div>
+      </div>
+    </div>
+
+    <div class="filters-row">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search medicine name, generic name or SKU..."></div>
+      <select class="filter-select"><option>All Categories</option><option>Pain Relief</option><option>Antibiotics</option><option>Vitamins</option><option>Antihistamine</option><option>Acid Reducer</option><option>Respiratory</option></select>
+      <select class="filter-select"><option>All Status</option><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option><option>Expired</option></select>
+      <select class="filter-select"><option>All Levels</option><option>Normal</option><option>Low</option><option>Critical</option></select>
+      <button class="btn btn-outline btn-sm"><i class="fa-solid fa-sliders"></i> More Filters</button>
+    </div>
+
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Medicine Details</th><th>Category</th><th>Pack Size</th><th>Stock</th><th>Stock Level</th><th>Expiry Date</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Paracetamol 500mg</div><div class="med-sku">PARA500-10</div></div></div></td><td>Pain Relief</td><td>10 Tablets</td><td>128 Units</td><td><span class="badge badge-green">In Stock</span></td><td>25 Jun 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Amoxicillin 250mg</div><div class="med-sku">AMOX250-10</div></div></div></td><td>Antibiotics</td><td>10 Capsules</td><td>2 Units</td><td><span class="badge badge-orange">Low Stock</span></td><td>15 May 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Cetirizine 10mg</div><div class="med-sku">CET10-10</div></div></div></td><td>Antihistamine</td><td>10 Tablets</td><td>6 Units</td><td><span class="badge badge-orange">Low Stock</span></td><td>14 May 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Ibuprofen 400mg</div><div class="med-sku">IBU400-10</div></div></div></td><td>Pain Relief</td><td>10 Tablets</td><td>3 Units</td><td><span class="badge badge-orange">Low Stock</span></td><td>03 Jun 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Dolo 650mg</div><div class="med-sku">DOLO650-10</div></div></div></td><td>Pain Relief</td><td>10 Tablets</td><td>0 Units</td><td><span class="badge badge-red">Out of Stock</span></td><td>15 May 2025</td><td><span class="badge badge-gray">Inactive</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Azithromycin 500mg</div><div class="med-sku">AZI500-3</div></div></div></td><td>Antibiotics</td><td>3 Tablets</td><td>25 Units</td><td><span class="badge badge-green">In Stock</span></td><td>25 Jun 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Vitamin C 500mg</div><div class="med-sku">VITC500-10</div></div></div></td><td>Vitamins</td><td>10 Tablets</td><td>5 Units</td><td><span class="badge badge-orange">Low Stock</span></td><td>10 Jul 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Pantoprazole 40mg</div><div class="med-sku">PANTO40-10</div></div></div></td><td>Acid Reducer</td><td>10 Tablets</td><td>30 Units</td><td><span class="badge badge-green">In Stock</span></td><td>20 Aug 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Cefixime 200mg</div><div class="med-sku">CEFI200-10</div></div></div></td><td>Antibiotics</td><td>10 Tablets</td><td>18 Units</td><td><span class="badge badge-green">In Stock</span></td><td>12 Jul 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Diclofenac 50mg</div><div class="med-sku">DICLO50-10</div></div></div></td><td>Pain Relief</td><td>10 Tablets</td><td>1 Units</td><td><span class="badge badge-orange">Low Stock</span></td><td>18 May 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-bottle-water"></i></div><div><div class="med-name">ORS Sachets</div><div class="med-sku">ORS-21</div></div></div></td><td>Electrolyte</td><td>21 Sachets</td><td>40 Units</td><td><span class="badge badge-green">In Stock</span></td><td>30 Sep 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Salbutamol 2mg</div><div class="med-sku">SALB2MG-100</div></div></div></td><td>Respiratory</td><td>100 Tablets</td><td>15 Units</td><td><span class="badge badge-green">In Stock</span></td><td>22 Aug 2025</td><td><span class="badge badge-green">Active</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span>Showing 1 to 12 of 128 products</span>
+        <div class="page-btns">
+          <div class="page-btn"><i class="fa-solid fa-chevron-left" style="font-size:10px"></i></div>
+          <div class="page-btn active">1</div>
+          <div class="page-btn">2</div>
+          <div class="page-btn">3</div>
+          <div class="page-btn" style="font-size:11px">...</div>
+          <div class="page-btn">11</div>
+          <div class="page-btn"><i class="fa-solid fa-chevron-right" style="font-size:10px"></i></div>
+        </div>
+        <div class="page-size"><select><option>12 / page</option><option>24 / page</option><option>50 / page</option></select></div>
+      </div>
+    </div>
+  </div><!-- end main-content -->
+</div><!-- end app-body -->
+
+<!-- MEDICINE TICKER -->
+<div class="med-ticker">
+  <div class="ticker-label"><i class="fa-solid fa-pills"></i> Medicines</div>
+  <div class="ticker-scroll">
+    <div class="ticker-inner">
+      <div class="ticker-item">Paracetamol 500mg</div>
+      <div class="ticker-item">Amoxicillin 250mg</div>
+      <div class="ticker-item">Cetirizine 10mg</div>
+      <div class="ticker-item">Ibuprofen 400mg</div>
+      <div class="ticker-item">Dolo 650mg</div>
+      <div class="ticker-item">Azithromycin 500mg</div>
+      <div class="ticker-item">Vitamin C 500mg</div>
+      <div class="ticker-item">Paracetamol 500mg</div>
+      <div class="ticker-item">Amoxicillin 250mg</div>
+      <div class="ticker-item">Cetirizine 10mg</div>
+      <div class="ticker-item">Ibuprofen 400mg</div>
+      <div class="ticker-item">Dolo 650mg</div>
+      <div class="ticker-item">Azithromycin 500mg</div>
+      <div class="ticker-item">Vitamin C 500mg</div>
+    </div>
+  </div>
+  <div class="ticker-pause"><i class="fa-solid fa-pause" style="font-size:10px"></i></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">© 2025 PharmaFlow Pharmacy Management System. All rights reserved.</div>
+
+<script src="script.js"></script>
+</body>
+</html>

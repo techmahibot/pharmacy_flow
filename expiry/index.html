@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expiry Alerts - PharmaFlow</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo-bar" id="promoBar">
+  <i class="fa-solid fa-tag promo-icon"></i>
+  Get 20% OFF on Your First Order!
+  <button class="claim-btn">Claim Offer</button>
+  <span class="close-promo"><i class="fa-solid fa-xmark"></i></span>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="logo" href="../index.html">pharmaflow<span class="dot">.</span></a>
+  <div class="topbar-search">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    Search medicines, e.g. Paracetamol
+  </div>
+  <div class="topbar-actions">
+    <div class="notif-btn">
+      <i class="fa-solid fa-bell"></i>
+      <span class="notif-badge">3</span>
+    </div>
+    <div class="user-btn">
+      <div class="user-avatar">PO</div>
+      Pharmacy Owner
+      <i class="fa-solid fa-chevron-down" style="font-size:10px;color:var(--text-muted)"></i>
+    </div>
+  </div>
+</div>
+
+<div class="app-body">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <nav class="sidebar-nav">
+      <a class="nav-item" href="../index.html">
+        <i class="fa-solid fa-grip"></i> Dashboard
+      </a>
+      <a class="nav-item" href="../add-edit-product/index.html">
+        <i class="fa-solid fa-circle-plus"></i> Add / Edit Product
+      </a>
+      <a class="nav-item" href="../inventory/index.html">
+        <i class="fa-solid fa-list-check"></i> Inventory List
+      </a>
+      <a class="nav-item active" href="index.html">
+        <i class="fa-solid fa-bell"></i> Expiry Alerts
+      </a>
+      <a class="nav-item" href="../suppliers/index.html">
+        <i class="fa-solid fa-cart-shopping"></i> Suppliers & Purchases
+      </a>
+    </nav>
+    <div class="sidebar-card">
+      <div class="sc-icon">💊🛡️</div>
+      <p>Manage your stock efficiently and get alerts for low stock and expiring medicines.</p>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="page-header">
+      <div>
+        <div class="breadcrumb"><span><a href="../index.html" style="color:inherit;text-decoration:none">Dashboard</a></span> / <span>Expiry Alerts</span></div>
+        <div class="page-title">Expiry Alerts</div>
+        <div class="page-subtitle">Track and manage medicines based on their expiry timelines.</div>
+      </div>
+      <div class="page-actions">
+        <div class="date-badge"><i class="fa-regular fa-calendar"></i> 7 May 2025, Wednesday</div>
+        <button class="btn btn-outline"><i class="fa-solid fa-file-export"></i> Export Report</button>
+      </div>
+    </div>
+
+    <div class="expiry-stat-grid">
+      <div class="expiry-stat expiry-critical">
+        <div class="expiry-stat-label">Within 7 Days</div>
+        <div class="expiry-stat-val">4</div>
+        <div class="expiry-stat-sub" style="color:var(--accent-red)">Critical</div>
+      </div>
+      <div class="expiry-stat expiry-warning">
+        <div class="expiry-stat-label">Within 30 Days</div>
+        <div class="expiry-stat-val">12</div>
+        <div class="expiry-stat-sub" style="color:var(--accent-orange)">Warning</div>
+      </div>
+      <div class="expiry-stat expiry-monitor">
+        <div class="expiry-stat-label">Within 90 Days</div>
+        <div class="expiry-stat-val">28</div>
+        <div class="expiry-stat-sub" style="color:var(--accent-blue)">Monitor</div>
+      </div>
+      <div class="expiry-stat expiry-expired">
+        <div class="expiry-stat-label">Expired</div>
+        <div class="expiry-stat-val">2</div>
+        <div class="expiry-stat-sub" style="color:var(--text-muted)">Already expired</div>
+      </div>
+    </div>
+
+    <div class="filters-row">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Search medicine name, batch no. or SKU..."></div>
+      <select class="filter-select"><option>All Ranges</option><option>Within 7 Days</option><option>Within 30 Days</option><option>Within 90 Days</option><option>Expired</option></select>
+      <select class="filter-select"><option>All Categories</option><option>Pain Relief</option><option>Antibiotics</option><option>Vitamins</option><option>Antihistamine</option></select>
+      <select class="filter-select"><option>All Status</option><option>Within 7 Days</option><option>Within 30 Days</option><option>Within 90 Days</option><option>Expired</option></select>
+      <button class="btn btn-outline btn-sm"><i class="fa-solid fa-sliders"></i> More Filters</button>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><span class="card-title">Expiring Medicines</span><a class="view-link" style="color:var(--accent-red)">View Expired Items</a></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Medicine Name</th><th>Category</th><th>Batch No.</th><th>Expiry Date <i class="fa-solid fa-arrow-down" style="font-size:10px"></i></th><th>Days Left</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Paracetamol 500mg</div><div class="med-sku">PARA500-10</div></div></div></td><td>Pain Relief</td><td>BATCH2505A</td><td>12 May 2025</td><td><span class="days-left days-red">5 days</span></td><td>128 Units</td><td><span class="badge badge-red">Within 7 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Cetirizine 10mg</div><div class="med-sku">CET10-10</div></div></div></td><td>Antihistamine</td><td>BATCH2405C</td><td>14 May 2025</td><td><span class="days-left days-red">7 days</span></td><td>6 Units</td><td><span class="badge badge-red">Within 7 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Amoxicillin 250mg</div><div class="med-sku">AMOX250-10</div></div></div></td><td>Antibiotics</td><td>BATCH2404B</td><td>25 May 2025</td><td><span class="days-left days-orange">18 days</span></td><td>2 Units</td><td><span class="badge badge-orange">Within 30 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Ibuprofen 400mg</div><div class="med-sku">IBU400-10</div></div></div></td><td>Pain Relief</td><td>BATCH2505D</td><td>03 Jun 2025</td><td><span class="days-left days-orange">27 days</span></td><td>3 Units</td><td><span class="badge badge-orange">Within 30 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Dolo 650mg</div><div class="med-sku">DOLO650-10</div></div></div></td><td>Pain Relief</td><td>BATCH2404A</td><td>15 Jun 2025</td><td><span class="days-left days-orange">39 days</span></td><td>0 Units</td><td><span class="badge badge-orange">Within 30 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Azithromycin 500mg</div><div class="med-sku">AZI500-3</div></div></div></td><td>Antibiotics</td><td>BATCH2403C</td><td>10 Jul 2025</td><td><span class="days-left days-blue">64 days</span></td><td>25 Units</td><td><span class="badge badge-blue">Within 90 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Vitamin C 500mg</div><div class="med-sku">VITC500-10</div></div></div></td><td>Vitamins</td><td>BATCH2403D</td><td>22 Jul 2025</td><td><span class="days-left days-blue">76 days</span></td><td>5 Units</td><td><span class="badge badge-blue">Within 90 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-pills"></i></div><div><div class="med-name">Pantoprazole 40mg</div><div class="med-sku">PANT040-10</div></div></div></td><td>Acid Reducer</td><td>BATCH2402B</td><td>20 Aug 2025</td><td><span class="days-left days-blue">105 days</span></td><td>30 Units</td><td><span class="badge badge-blue">Within 90 Days</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-capsules"></i></div><div><div class="med-name">Cefixime 200mg</div><div class="med-sku">CEFI200-10</div></div></div></td><td>Antibiotics</td><td>BATCH2401A</td><td>02 May 2025</td><td><span class="days-left days-gray">-5 days</span></td><td>18 Units</td><td><span class="badge badge-red" style="background:#fee2e2;color:#dc2626">Expired</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+            <tr><td><div class="med-cell"><div class="med-img"><i class="fa-solid fa-tablets"></i></div><div><div class="med-name">Salbutamol 2mg</div><div class="med-sku">SALB2MG-100</div></div></div></td><td>Respiratory</td><td>BATCH2309B</td><td>28 Apr 2025</td><td><span class="days-left days-gray">-9 days</span></td><td>15 Units</td><td><span class="badge badge-red" style="background:#fee2e2;color:#dc2626">Expired</span></td><td><span class="action-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Bottom: Distribution + Category -->
+    <div class="expiry-bottom">
+      <div class="card">
+        <div class="card-header"><span class="card-title">Expiry Distribution</span></div>
+        <div class="card-body">
+          <div class="dist-wrap">
+            <svg width="110" height="110" viewBox="0 0 110 110" class="donut-svg">
+              <circle cx="55" cy="55" r="40" stroke="#e5e7eb" stroke-width="18"/>
+              <circle cx="55" cy="55" r="40" stroke="#ef4444" stroke-width="18" stroke-dasharray="23 251" stroke-dashoffset="0"/>
+              <circle cx="55" cy="55" r="40" stroke="#f97316" stroke-width="18" stroke-dasharray="69 251" stroke-dashoffset="-23"/>
+              <circle cx="55" cy="55" r="40" stroke="#3b82f6" stroke-width="18" stroke-dasharray="160 251" stroke-dashoffset="-92"/>
+              <circle cx="55" cy="55" r="40" stroke="#00b96b" stroke-width="18" stroke-dasharray="11 251" stroke-dashoffset="-252"/>
+            </svg>
+            <div class="dist-legend">
+              <div class="dist-item"><div class="dist-dot" style="background:#ef4444"></div><span class="dist-name">Within 7 Days</span><span class="dist-pct">4 (9.1%)</span></div>
+              <div class="dist-item"><div class="dist-dot" style="background:#f97316"></div><span class="dist-name">Within 30 Days</span><span class="dist-pct">12 (27.3%)</span></div>
+              <div class="dist-item"><div class="dist-dot" style="background:#3b82f6"></div><span class="dist-name">Within 90 Days</span><span class="dist-pct">28 (63.6%)</span></div>
+              <div class="dist-item"><div class="dist-dot" style="background:#00b96b"></div><span class="dist-name">Expired</span><span class="dist-pct">2 (4.5%)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="card-title">Category Wise Expiring (Within 30 Days)</span><a class="view-link">View report</a></div>
+        <div class="card-body" style="padding-top:8px">
+          <table class="cat-table" style="width:100%">
+            <thead><tr><th style="padding:0 0 8px">Category</th><th style="padding:0 0 8px;text-align:center">Items</th><th style="padding:0 0 8px;text-align:center">Stock</th><th style="padding:0 0 8px;text-align:center">Expiring Soon</th></tr></thead>
+            <tbody>
+              <tr><td>Antibiotics</td><td style="text-align:center">5</td><td style="text-align:center">48 Units</td><td style="text-align:center">2</td></tr>
+              <tr><td>Pain Relief</td><td style="text-align:center">4</td><td style="text-align:center">54 Units</td><td style="text-align:center">2</td></tr>
+              <tr><td>Vitamins</td><td style="text-align:center">2</td><td style="text-align:center">15 Units</td><td style="text-align:center">1</td></tr>
+              <tr><td>Antihistamines</td><td style="text-align:center">1</td><td style="text-align:center">6 Units</td><td style="text-align:center">1</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings-box">
+      <div class="settings-title"><i class="fa-solid fa-bell" style="color:var(--primary)"></i> Expiry Reminder Settings</div>
+      <div class="settings-grid">
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-sub)">Alert Preferences</div>
+          <div class="pref-list">
+            <div class="pref-item"><input type="checkbox" class="checkbox" checked> Alert me for medicines expiring within 7 days</div>
+            <div class="pref-item"><input type="checkbox" class="checkbox" checked> Alert me for medicines expiring within 30 days</div>
+            <div class="pref-item"><input type="checkbox" class="checkbox" checked> Alert me for medicines expiring within 90 days</div>
+            <div class="pref-item"><input type="checkbox" class="checkbox"> Alert me for already expired medicines</div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-sub)">Notification Channels</div>
+          <div class="pref-list">
+            <div class="pref-item"><input type="checkbox" class="checkbox" checked> In-app notifications</div>
+            <div class="pref-item"><input type="checkbox" class="checkbox" checked> Email notifications</div>
+            <div class="pref-item"><input type="checkbox" class="checkbox"> SMS notifications</div>
+          </div>
+          <div style="text-align:right;margin-top:16px">
+            <button class="btn btn-primary btn-sm">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div><!-- end main-content -->
+</div><!-- end app-body -->
+
+<!-- MEDICINE TICKER -->
+<div class="med-ticker">
+  <div class="ticker-label"><i class="fa-solid fa-pills"></i> Medicines</div>
+  <div class="ticker-scroll">
+    <div class="ticker-inner">
+      <div class="ticker-item">Paracetamol 500mg</div>
+      <div class="ticker-item">Amoxicillin 250mg</div>
+      <div class="ticker-item">Cetirizine 10mg</div>
+      <div class="ticker-item">Ibuprofen 400mg</div>
+      <div class="ticker-item">Dolo 650mg</div>
+      <div class="ticker-item">Azithromycin 500mg</div>
+      <div class="ticker-item">Vitamin C 500mg</div>
+      <div class="ticker-item">Paracetamol 500mg</div>
+      <div class="ticker-item">Amoxicillin 250mg</div>
+      <div class="ticker-item">Cetirizine 10mg</div>
+      <div class="ticker-item">Ibuprofen 400mg</div>
+      <div class="ticker-item">Dolo 650mg</div>
+      <div class="ticker-item">Azithromycin 500mg</div>
+      <div class="ticker-item">Vitamin C 500mg</div>
+    </div>
+  </div>
+  <div class="ticker-pause"><i class="fa-solid fa-pause" style="font-size:10px"></i></div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">© 2025 PharmaFlow Pharmacy Management System. All rights reserved.</div>
+
+<script src="script.js"></script>
+</body>
+</html>
